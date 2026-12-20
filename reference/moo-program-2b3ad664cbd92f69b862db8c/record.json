@@ -1,0 +1,33 @@
+{
+  "url": "https://registry.museumofone.art/reference/moo-program-2b3ad664cbd92f69b862db8c/",
+  "id": "moo-program-2b3ad664cbd92f69b862db8c",
+  "type": "PIRR programme reference",
+  "title": "Alexander Viktorovich Markov: Critical Language and Lasting Correction",
+  "stage": "In development",
+  "form": "Theoretical dialogue",
+  "responsibility": "Alexander Viktorovich Markov and Dorian Vale",
+  "question": "What makes a correction to an interpretation last when a museum title or description circulates elsewhere?",
+  "source": "https://www.museumofone.art/research-critical-language/",
+  "outputs": "https://www.museumofone.art/research-critical-language/#programme-outputs",
+  "links": [
+    {
+      "title": "When Interpretation Becomes Authority",
+      "url": "https://www.museumofone.art/when-interpretation-becomes-authority/"
+    },
+    {
+      "title": "After the Interpretation Changes",
+      "url": "https://www.museumofone.art/after-the-interpretation-changes/"
+    },
+    {
+      "title": "Dialogue DOI · 10.5281/zenodo.24130993",
+      "url": "https://doi.org/10.5281/zenodo.24130993"
+    },
+    {
+      "title": "Working paper DOI · 10.5281/zenodo.23430200",
+      "url": "https://doi.org/10.5281/zenodo.23430200"
+    }
+  ],
+  "related": [
+    "moo-program-fc96d462c463652ce260cd27"
+  ]
+}

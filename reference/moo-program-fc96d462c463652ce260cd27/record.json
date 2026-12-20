@@ -1,0 +1,29 @@
+{
+  "url": "https://registry.museumofone.art/reference/moo-program-fc96d462c463652ce260cd27/",
+  "id": "moo-program-fc96d462c463652ce260cd27",
+  "type": "PIRR programme reference",
+  "title": "Reiko Tomii: Operation and Historical Answerability",
+  "stage": "In development",
+  "form": "Independent inquiry following discussion with Reiko Tomii",
+  "responsibility": "Dorian Vale",
+  "question": "How might evidence about artistic labour, organisation and access change the way an exhibition enters art history?",
+  "source": "https://www.museumofone.art/reiko-tomii/",
+  "outputs": "https://www.museumofone.art/reiko-tomii/#outputs-and-developments",
+  "links": [
+    {
+      "title": "Answerability · Working paper",
+      "url": "https://www.museumofone.art/answerability/"
+    },
+    {
+      "title": "Working paper DOI · 10.5281/zenodo.23428974",
+      "url": "https://doi.org/10.5281/zenodo.23428974"
+    },
+    {
+      "title": "Reiko Tomii · Thinking Operationally",
+      "url": "https://doi.org/10.37050/wpc-co-01_05"
+    }
+  ],
+  "related": [
+    "moo-program-2b3ad664cbd92f69b862db8c"
+  ]
+}

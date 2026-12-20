@@ -1,0 +1,32 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://registry.museumofone.art/id/pir-prj-xxptp6ty/",
+  "url": "https://registry.museumofone.art/id/pir-prj-xxptp6ty/",
+  "name": "Post-Interpretive Curatorial/Museum Research",
+  "description": "How can curators document the connections between objects, encounters and sources as they revise a claim?",
+  "datePublished": "2026-12-21",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Museum of One",
+    "url": "https://www.museumofone.art/"
+  },
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "PIRR project ID",
+    "value": "pir-prj-xxptp6ty",
+    "url": "https://registry.museumofone.art/id/pir-prj-xxptp6ty/"
+  },
+  "about": {
+    "@type": "ResearchProject",
+    "name": "Post-Interpretive Curatorial/Museum Research",
+    "url": "https://www.museumofone.art/research-curatorial-museum-research/"
+  },
+  "isBasedOn": "https://www.museumofone.art/research-curatorial-museum-research/",
+  "citation": [
+    "https://www.museumofone.art/post-interpretive-curatorial-museum-research/"
+  ],
+  "relatedLink": [
+    "https://registry.museumofone.art/id/pir-prj-tm25bxam/"
+  ]
+}

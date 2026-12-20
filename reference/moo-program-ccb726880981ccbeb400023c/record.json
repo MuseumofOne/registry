@@ -1,0 +1,21 @@
+{
+  "url": "https://registry.museumofone.art/reference/moo-program-ccb726880981ccbeb400023c/",
+  "id": "moo-program-ccb726880981ccbeb400023c",
+  "type": "PIRR programme reference",
+  "title": "Threads of Sand: Arabic Translation",
+  "stage": "In development",
+  "form": "Arabic translation",
+  "responsibility": "Osman Omran, translator and Dorian Vale, author",
+  "question": "How can a study of Sudanese art address war, displacement and cultural memory through the ethics of witnessing?",
+  "source": "https://www.museumofone.art/arabic-translation-threads-of-sand/",
+  "outputs": "https://www.museumofone.art/arabic-translation-threads-of-sand/#outputs-and-developments",
+  "links": [
+    {
+      "title": "Threads of Sand, Scar & Scripture · English edition",
+      "url": "https://www.museumofone.art/publication-threads-of-sand/"
+    }
+  ],
+  "related": [
+    "pir-prj-dd7kt5rw"
+  ]
+}

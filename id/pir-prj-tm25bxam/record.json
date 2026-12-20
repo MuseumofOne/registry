@@ -1,0 +1,21 @@
+{
+  "url": "https://registry.museumofone.art/id/pir-prj-tm25bxam/",
+  "id": "pir-prj-tm25bxam",
+  "type": "PIRR project ID",
+  "title": "Encounter Differential",
+  "stage": "In development",
+  "form": "Instrument development, comparative curatorial methods and measurement research",
+  "responsibility": "Dorian Vale, maintained by Museum of One",
+  "question": "How do framing, sequence, nearby works and magnification affect what a viewer explores and describes first?",
+  "source": "https://www.museumofone.art/research-encounter-differential/",
+  "outputs": "https://www.museumofone.art/research-encounter-differential/#programme-outputs",
+  "links": [
+    {
+      "title": "Encounter Differential 2.0 · Prototype and study guide",
+      "url": "https://www.museumofone.art/encounter-differential/"
+    }
+  ],
+  "related": [
+    "pir-prj-pyp5yx3w"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://registry.museumofone.art/id/pir-prj-pyp5yx3w/",
+  "url": "https://registry.museumofone.art/id/pir-prj-pyp5yx3w/",
+  "name": "Phenomenological Methods and Diagnostic Reading",
+  "description": "How can readers distinguish what a critic observes, what they infer and where another interpretation becomes possible?",
+  "datePublished": "2026-12-21",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Museum of One",
+    "url": "https://www.museumofone.art/"
+  },
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "PIRR project ID",
+    "value": "pir-prj-pyp5yx3w",
+    "url": "https://registry.museumofone.art/id/pir-prj-pyp5yx3w/"
+  },
+  "about": {
+    "@type": "ResearchProject",
+    "name": "Phenomenological Methods and Diagnostic Reading",
+    "url": "https://www.museumofone.art/research-methods/"
+  },
+  "isBasedOn": "https://www.museumofone.art/research-methods/",
+  "citation": [
+    "https://www.museumofone.art/diagnostics-without-possession-an-operational-manual-for-post-interpretive-criticism-operational-reference-for-inter-rater-reliability/",
+    "https://www.museumofone.art/analytical-diagnostic-tools/"
+  ],
+  "relatedLink": [
+    "https://registry.museumofone.art/reference/moo-program-2b3ad664cbd92f69b862db8c/",
+    "https://registry.museumofone.art/reference/moo-program-fc96d462c463652ce260cd27/"
+  ]
+}

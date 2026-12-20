@@ -1,0 +1,26 @@
+{
+  "url": "https://registry.museumofone.art/id/pir-prj-pyp5yx3w/",
+  "id": "pir-prj-pyp5yx3w",
+  "type": "PIRR project ID",
+  "title": "Phenomenological Methods and Diagnostic Reading",
+  "stage": "Continuing research",
+  "form": "Research and experimental methods",
+  "responsibility": "Museum of One",
+  "question": "How can readers distinguish what a critic observes, what they infer and where another interpretation becomes possible?",
+  "source": "https://www.museumofone.art/research-methods/",
+  "outputs": "https://www.museumofone.art/research-methods/#outputs-and-developments",
+  "links": [
+    {
+      "title": "Diagnostics Without Possession",
+      "url": "https://www.museumofone.art/diagnostics-without-possession-an-operational-manual-for-post-interpretive-criticism-operational-reference-for-inter-rater-reliability/"
+    },
+    {
+      "title": "Analytical and diagnostic tools",
+      "url": "https://www.museumofone.art/analytical-diagnostic-tools/"
+    }
+  ],
+  "related": [
+    "moo-program-2b3ad664cbd92f69b862db8c",
+    "moo-program-fc96d462c463652ce260cd27"
+  ]
+}

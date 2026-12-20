@@ -1,0 +1,9 @@
+{
+  "edition": "2026-12-21",
+  "record_count": 10,
+  "sha256": {
+    "records.json": "cb3674fbdd34e7d963710404264f95fe8ef596831a545d24419b4a94c2d334cb",
+    "records.csv": "aec536571085f9d7fcb1d2f636bfd2608ea43082666e9387c4bb1e210a0c4289",
+    "records.ttl": "50ecd39f2d9ae2c2bad0a5df764505cfd9f5f243f1a5378680f0b13cd86114a5"
+  }
+}

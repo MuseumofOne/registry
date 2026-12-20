@@ -1,0 +1,21 @@
+{
+  "url": "https://registry.museumofone.art/id/pir-prj-xxptp6ty/",
+  "id": "pir-prj-xxptp6ty",
+  "type": "PIRR project ID",
+  "title": "Post-Interpretive Curatorial/Museum Research",
+  "stage": "In development",
+  "form": "Research-instrument development, documentary and qualitative methods, curatorial workflow research",
+  "responsibility": "Dorian Vale, maintained by Museum of One",
+  "question": "How can curators document the connections between objects, encounters and sources as they revise a claim?",
+  "source": "https://www.museumofone.art/research-curatorial-museum-research/",
+  "outputs": "https://www.museumofone.art/research-curatorial-museum-research/#programme-outputs",
+  "links": [
+    {
+      "title": "Observatory · Research Desk v2",
+      "url": "https://www.museumofone.art/post-interpretive-curatorial-museum-research/"
+    }
+  ],
+  "related": [
+    "pir-prj-tm25bxam"
+  ]
+}

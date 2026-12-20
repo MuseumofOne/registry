@@ -1,0 +1,21 @@
+{
+  "url": "https://registry.museumofone.art/id/pir-prj-xgd6wb9d/",
+  "id": "pir-prj-xgd6wb9d",
+  "type": "PIRR project ID",
+  "title": "Intellectual History and Conceptual Development",
+  "stage": "Continuing research",
+  "form": "Source-based research",
+  "responsibility": "Museum of One",
+  "question": "Where did the terms of Post-Interpretive Criticism first appear, and how have later arguments changed their meaning?",
+  "source": "https://www.museumofone.art/research-intellectual-history/",
+  "outputs": "https://www.museumofone.art/research-intellectual-history/#outputs-and-developments",
+  "links": [
+    {
+      "title": "The Living Lexicon",
+      "url": "https://www.museumofone.art/the-living-lexicon/"
+    }
+  ],
+  "related": [
+    "moo-program-fc96d462c463652ce260cd27"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://registry.museumofone.art/reference/moo-program-2b3ad664cbd92f69b862db8c/",
+  "url": "https://registry.museumofone.art/reference/moo-program-2b3ad664cbd92f69b862db8c/",
+  "name": "Alexander Viktorovich Markov: Critical Language and Lasting Correction",
+  "description": "What makes a correction to an interpretation last when a museum title or description circulates elsewhere?",
+  "datePublished": "2026-12-21",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Museum of One",
+    "url": "https://www.museumofone.art/"
+  },
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "PIRR programme reference",
+    "value": "moo-program-2b3ad664cbd92f69b862db8c",
+    "url": "https://registry.museumofone.art/reference/moo-program-2b3ad664cbd92f69b862db8c/"
+  },
+  "about": {
+    "@type": "ResearchProject",
+    "name": "Alexander Viktorovich Markov: Critical Language and Lasting Correction",
+    "url": "https://www.museumofone.art/research-critical-language/"
+  },
+  "isBasedOn": "https://www.museumofone.art/research-critical-language/",
+  "citation": [
+    "https://www.museumofone.art/when-interpretation-becomes-authority/",
+    "https://www.museumofone.art/after-the-interpretation-changes/",
+    "https://doi.org/10.5281/zenodo.24130993",
+    "https://doi.org/10.5281/zenodo.23430200"
+  ],
+  "relatedLink": [
+    "https://registry.museumofone.art/reference/moo-program-fc96d462c463652ce260cd27/"
+  ]
+}

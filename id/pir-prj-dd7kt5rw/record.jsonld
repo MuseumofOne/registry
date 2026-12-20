@@ -1,0 +1,31 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://registry.museumofone.art/id/pir-prj-dd7kt5rw/",
+  "url": "https://registry.museumofone.art/id/pir-prj-dd7kt5rw/",
+  "name": "Witness, Material Presence, and Cultural Memory",
+  "description": "How can critical writing attend to absence, displacement and grief through the particular materials of a work?",
+  "datePublished": "2026-12-21",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Museum of One",
+    "url": "https://www.museumofone.art/"
+  },
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "PIRR project ID",
+    "value": "pir-prj-dd7kt5rw",
+    "url": "https://registry.museumofone.art/id/pir-prj-dd7kt5rw/"
+  },
+  "about": {
+    "@type": "ResearchProject",
+    "name": "Witness, Material Presence, and Cultural Memory",
+    "url": "https://www.museumofone.art/research-witness-material-memory/"
+  },
+  "isBasedOn": "https://www.museumofone.art/research-witness-material-memory/",
+  "citation": [
+    "https://www.museumofone.art/art-that-falls-apart-material-fatigue-as-moral-statement/",
+    "https://www.museumofone.art/publication-canon-of-witnesses/"
+  ],
+  "relatedLink": []
+}

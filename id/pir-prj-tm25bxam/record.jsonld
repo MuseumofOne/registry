@@ -1,0 +1,32 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://registry.museumofone.art/id/pir-prj-tm25bxam/",
+  "url": "https://registry.museumofone.art/id/pir-prj-tm25bxam/",
+  "name": "Encounter Differential",
+  "description": "How do framing, sequence, nearby works and magnification affect what a viewer explores and describes first?",
+  "datePublished": "2026-12-21",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Museum of One",
+    "url": "https://www.museumofone.art/"
+  },
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "PIRR project ID",
+    "value": "pir-prj-tm25bxam",
+    "url": "https://registry.museumofone.art/id/pir-prj-tm25bxam/"
+  },
+  "about": {
+    "@type": "ResearchProject",
+    "name": "Encounter Differential",
+    "url": "https://www.museumofone.art/research-encounter-differential/"
+  },
+  "isBasedOn": "https://www.museumofone.art/research-encounter-differential/",
+  "citation": [
+    "https://www.museumofone.art/encounter-differential/"
+  ],
+  "relatedLink": [
+    "https://registry.museumofone.art/id/pir-prj-pyp5yx3w/"
+  ]
+}

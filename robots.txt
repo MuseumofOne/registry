@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://registry.museumofone.art/sitemap.xml

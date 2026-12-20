@@ -1,0 +1,97 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://registry.museumofone.art/reference/moo-program-cea97d3424057b2f28700b16/>
+  dct:identifier "moo-program-cea97d3424057b2f28700b16" ;
+  dct:title "Aesthetics, Experience, and Art-Historical Mediation"@en ;
+  dct:type "PIRR programme reference"@en ;
+  dct:description "How can a critic describe an aesthetic experience while accounting for the history that makes the work intelligible?"@en ;
+  dct:source <https://www.museumofone.art/research-aesthetics-experience/> ;
+  rdfs:seeAlso <https://www.museumofone.art/dong-yeon-koh/> .
+
+<https://registry.museumofone.art/reference/moo-program-2b3ad664cbd92f69b862db8c/>
+  dct:identifier "moo-program-2b3ad664cbd92f69b862db8c" ;
+  dct:title "Alexander Viktorovich Markov: Critical Language and Lasting Correction"@en ;
+  dct:type "PIRR programme reference"@en ;
+  dct:description "What makes a correction to an interpretation last when a museum title or description circulates elsewhere?"@en ;
+  dct:source <https://www.museumofone.art/research-critical-language/> ;
+  dct:references <https://registry.museumofone.art/reference/moo-program-fc96d462c463652ce260cd27/> ;
+  rdfs:seeAlso <https://www.museumofone.art/when-interpretation-becomes-authority/> ;
+  rdfs:seeAlso <https://www.museumofone.art/after-the-interpretation-changes/> ;
+  rdfs:seeAlso <https://doi.org/10.5281/zenodo.24130993> ;
+  rdfs:seeAlso <https://doi.org/10.5281/zenodo.23430200> .
+
+<https://registry.museumofone.art/id/pir-prj-br3k2hk9/>
+  dct:identifier "pir-prj-br3k2hk9" ;
+  dct:title "Historical Explanation and Chinese Art Historiography"@en ;
+  dct:type "PIRR project ID"@en ;
+  dct:description "How can historical explanation bring a work into focus and stay open to evidence that changes the account?"@en ;
+  dct:source <https://www.museumofone.art/research-chinese-art-historiography/> ;
+  rdfs:seeAlso <https://www.museumofone.art/lu-peng/> .
+
+<https://registry.museumofone.art/reference/moo-program-fc96d462c463652ce260cd27/>
+  dct:identifier "moo-program-fc96d462c463652ce260cd27" ;
+  dct:title "Reiko Tomii: Operation and Historical Answerability"@en ;
+  dct:type "PIRR programme reference"@en ;
+  dct:description "How might evidence about artistic labour, organisation and access change the way an exhibition enters art history?"@en ;
+  dct:source <https://www.museumofone.art/reiko-tomii/> ;
+  dct:references <https://registry.museumofone.art/reference/moo-program-2b3ad664cbd92f69b862db8c/> ;
+  rdfs:seeAlso <https://www.museumofone.art/answerability/> ;
+  rdfs:seeAlso <https://doi.org/10.5281/zenodo.23428974> ;
+  rdfs:seeAlso <https://doi.org/10.37050/wpc-co-01_05> .
+
+<https://registry.museumofone.art/id/pir-prj-pyp5yx3w/>
+  dct:identifier "pir-prj-pyp5yx3w" ;
+  dct:title "Phenomenological Methods and Diagnostic Reading"@en ;
+  dct:type "PIRR project ID"@en ;
+  dct:description "How can readers distinguish what a critic observes, what they infer and where another interpretation becomes possible?"@en ;
+  dct:source <https://www.museumofone.art/research-methods/> ;
+  dct:references <https://registry.museumofone.art/reference/moo-program-2b3ad664cbd92f69b862db8c/> ;
+  dct:references <https://registry.museumofone.art/reference/moo-program-fc96d462c463652ce260cd27/> ;
+  rdfs:seeAlso <https://www.museumofone.art/diagnostics-without-possession-an-operational-manual-for-post-interpretive-criticism-operational-reference-for-inter-rater-reliability/> ;
+  rdfs:seeAlso <https://www.museumofone.art/analytical-diagnostic-tools/> .
+
+<https://registry.museumofone.art/id/pir-prj-tm25bxam/>
+  dct:identifier "pir-prj-tm25bxam" ;
+  dct:title "Encounter Differential"@en ;
+  dct:type "PIRR project ID"@en ;
+  dct:description "How do framing, sequence, nearby works and magnification affect what a viewer explores and describes first?"@en ;
+  dct:source <https://www.museumofone.art/research-encounter-differential/> ;
+  dct:references <https://registry.museumofone.art/id/pir-prj-pyp5yx3w/> ;
+  rdfs:seeAlso <https://www.museumofone.art/encounter-differential/> .
+
+<https://registry.museumofone.art/id/pir-prj-xxptp6ty/>
+  dct:identifier "pir-prj-xxptp6ty" ;
+  dct:title "Post-Interpretive Curatorial/Museum Research"@en ;
+  dct:type "PIRR project ID"@en ;
+  dct:description "How can curators document the connections between objects, encounters and sources as they revise a claim?"@en ;
+  dct:source <https://www.museumofone.art/research-curatorial-museum-research/> ;
+  dct:references <https://registry.museumofone.art/id/pir-prj-tm25bxam/> ;
+  rdfs:seeAlso <https://www.museumofone.art/post-interpretive-curatorial-museum-research/> .
+
+<https://registry.museumofone.art/id/pir-prj-dd7kt5rw/>
+  dct:identifier "pir-prj-dd7kt5rw" ;
+  dct:title "Witness, Material Presence, and Cultural Memory"@en ;
+  dct:type "PIRR project ID"@en ;
+  dct:description "How can critical writing attend to absence, displacement and grief through the particular materials of a work?"@en ;
+  dct:source <https://www.museumofone.art/research-witness-material-memory/> ;
+  rdfs:seeAlso <https://www.museumofone.art/art-that-falls-apart-material-fatigue-as-moral-statement/> ;
+  rdfs:seeAlso <https://www.museumofone.art/publication-canon-of-witnesses/> .
+
+<https://registry.museumofone.art/reference/moo-program-ccb726880981ccbeb400023c/>
+  dct:identifier "moo-program-ccb726880981ccbeb400023c" ;
+  dct:title "Threads of Sand: Arabic Translation"@en ;
+  dct:type "PIRR programme reference"@en ;
+  dct:description "How can a study of Sudanese art address war, displacement and cultural memory through the ethics of witnessing?"@en ;
+  dct:source <https://www.museumofone.art/arabic-translation-threads-of-sand/> ;
+  dct:references <https://registry.museumofone.art/id/pir-prj-dd7kt5rw/> ;
+  rdfs:seeAlso <https://www.museumofone.art/publication-threads-of-sand/> .
+
+<https://registry.museumofone.art/id/pir-prj-xgd6wb9d/>
+  dct:identifier "pir-prj-xgd6wb9d" ;
+  dct:title "Intellectual History and Conceptual Development"@en ;
+  dct:type "PIRR project ID"@en ;
+  dct:description "Where did the terms of Post-Interpretive Criticism first appear, and how have later arguments changed their meaning?"@en ;
+  dct:source <https://www.museumofone.art/research-intellectual-history/> ;
+  dct:references <https://registry.museumofone.art/reference/moo-program-fc96d462c463652ce260cd27/> ;
+  rdfs:seeAlso <https://www.museumofone.art/the-living-lexicon/> .
