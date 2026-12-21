@@ -153,28 +153,453 @@ all('[data-copy]').forEach(button => button.addEventListener('click', async () =
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {toast.textContent = '';},5000);
 }));
-const statusLine = one('#map-status');
-if (statusLine) {
-  const original = statusLine.textContent;
-  const buttons = all('[data-pick]');
+
+const citation = one('.citation-box');
+if (citation) {
+  const download = one('[data-export]');
+  const types = {text:'txt', bib:'bib', ris:'ris'};
+  let format = 'text';
+  all('[data-format]').forEach(button => button.addEventListener('click', () => {
+    format = button.dataset.format;
+    all('[data-format]').forEach(b => b.setAttribute('aria-pressed',String(b === button)));
+    all('[data-citation]').forEach(box => {box.hidden = box.dataset.citation !== format;});
+    citation.querySelector('[data-copy]').dataset.copy = citation.querySelector('[data-citation]:not([hidden])').textContent;
+    download.querySelector('span').textContent = types[format].toUpperCase();
+  }));
+  download.addEventListener('click', () => {
+    const value = citation.querySelector('[data-citation]:not([hidden])').textContent;
+    const url = URL.createObjectURL(new Blob([value+'\n'],{type:'text/plain;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.download = download.dataset.export+'.'+types[format];
+    link.href = url;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url),30000);
+  });
+}
+all('.file-tools [aria-controls]').forEach(button => button.addEventListener('click', () => {
+  const sample = document.getElementById(button.getAttribute('aria-controls'));
+  sample.hidden = !sample.hidden;
+  button.setAttribute('aria-expanded',String(!sample.hidden));
+  button.lastChild.textContent = sample.hidden ? 'Preview' : 'Hide preview';
+}));
+const sections = all('.subnav a');
+if (sections.length) {
+  const update = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && target.matches('details')) target.open = true;
+    const current = sections.find(link => document.getElementById(link.hash.slice(1)).contains(target)) || sections[0];
+    for (const link of sections) {
+      if (link === current) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+  };
+  update();
+  window.addEventListener('hashchange',update);
+}
+const picker = one('.picker');
+if (picker) {
+  const filter = one('#filter');
+  const choices = all('[data-pick]');
+  const entries = new Map(choices.map(button => [button.dataset.pick,button]));
+  const initial = one('[data-pick][aria-pressed=true]').dataset.pick;
+  const panels = all('[data-view-panel]');
+  const plot = one('#plot');
+  const scene = one('#scene');
+  const network = one('.network');
+  const locate = one('#locate');
   const edges = all('[data-from]');
-  const names = new Map(buttons.map(b=>[b.dataset.pick,b.nextElementSibling.textContent.replace('↗','').trim()]));
-  buttons.forEach(button => button.addEventListener('click', () => {
-    const chosen = button.getAttribute('aria-pressed') === 'true' ? null : button.dataset.pick;
-    const linked = new Set([chosen]);
-    const outgoing = [], incoming = [];
-    buttons.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.pick === chosen)));
+  const nodes = new Map(all('[data-node]').map(el => [el.dataset.node,el]));
+  const nameOf = key => entries.get(key).firstElementChild.textContent;
+  let selected = initial;
+  let highlighted = '';
+  let mode = 'map';
+  let direction = 'all';
+  const paths = new Map([...nodes.keys()].map(id => [id,{in:[],out:[]}]));
+  edges.forEach(({dataset:{from,to}}) => {
+    paths.get(from).out.push(to);
+    paths.get(to).in.push(from);
+  });
+  const degree = k => paths.get(k).in.length + paths.get(k).out.length;
+  function jumpButton(k,rank) {
+    const button = document.createElement('button');
+    button.className = 'inspect-row';
+    button.textContent = nameOf(k);
+    if (rank) {
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = degree(k);
+      button.append(badge);
+    } else {
+      button.append(one('#open-node svg').cloneNode(true));
+    }
+    button.addEventListener('click', () => {
+      pickNode(k);
+      one('#show-all').focus({preventScroll:true});
+    });
+    return button;
+  }
+  const ranked = [...nodes.keys()].filter(k => degree(k)).sort((a,b) => degree(b)-degree(a));
+  ranked.slice(0,4).forEach(k => one('#ranking').append(jumpButton(k,true)));
+  one('#overview h3').hidden = !ranked.length;
+
+  // Breadth-first search follows only links actually published in this direction.
+  const destination = one('#destination');
+  let target = '';
+  function shortestPath(start,end) {
+    const queue = [start], parent = new Map([[start,null]]);
+    for (const k of queue) {
+      if (k === end) {
+        const route = [];
+        for (let at = k; at; at = parent.get(at)) route.push(at);
+        return route.reverse();
+      }
+      for (const next of paths.get(k).out) {
+        if (parent.has(next)) continue;
+        parent.set(next,k);
+        queue.push(next);
+      }
+    }
+    return [];
+  }
+  function showRoute(route) {
+    const steps = route.length - 1;
+    const message = steps > 0 ? 'Shortest path · '+steps+(steps===1?' link':' links') :
+      'No published path in this direction.';
+    one('#route-title').textContent = message;
+    one('#map-status').textContent = nameOf(highlighted)+' to '+nameOf(target)+'. '+message;
+    const list = one('#route ol');
+    list.replaceChildren();
+    for (const id of route) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = document.getElementById('group-'+id).querySelector('.more').href;
+      a.textContent = nameOf(id);
+      li.append(a);
+      list.append(li);
+    }
+  }
+  function highlight() {
+    const route = target ? shortestPath(highlighted,target) : [];
+    one('#path-select').hidden = !highlighted;
+    for (const option of destination.options) option.disabled = !!highlighted && option.value===highlighted;
+    destination.value = target;
+    one('#route').hidden = !target;
+    one('#inspect .choices').hidden = one('#neighbours').hidden = !!target;
+    const linked = new Set([highlighted]);
+    if (target) linked.add(target);
+    let total = 0;
+    edges.forEach(edge => {
+      const {from,to} = edge.dataset;
+      const index = route.indexOf(from);
+      let kind = from === highlighted ? 'out' : to === highlighted ? 'in' : '';
+      if (target) kind = index >= 0 && route[index+1] === to ? 'out' : '';
+      const show = kind && (direction === 'all' || kind === direction);
+      if (show) {linked.add(from);linked.add(to);total++;}
+      edge.setAttribute('class', !highlighted ? '' : show ? kind : 'faint');
+    });
+    for (const [k,node] of nodes) {
+      node.classList.toggle('selected',k === highlighted);
+      node.classList.toggle('endpoint',k === target);
+      node.classList.toggle('faint',Boolean(highlighted && !linked.has(k)));
+      node.setAttribute('aria-pressed',String(k === highlighted));
+    }
+    locate.value = highlighted;
+    one('#overview').hidden = !!highlighted;
+    one('#inspect').hidden = !highlighted;
+    one('#map-status').textContent = highlighted ?
+      nameOf(highlighted)+'. '+total+(total === 1 ? ' link' : ' links')+' highlighted.' : 'Showing all connections.';
+    if (!highlighted) return;
+    one('#node-title').textContent = nameOf(highlighted);
+    one('#node-id').textContent = highlighted;
+    one('#node-stage').textContent = nodes.get(highlighted).dataset.stage;
+    one('#open-node').href = document.getElementById('group-'+highlighted).querySelector('.more').href;
+    if (target) {showRoute(route);return;}
+    all('[data-direction]').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.direction === direction)));
+    const list = one('#neighbours');
+    list.replaceChildren();
+    for (const [key,title] of [['in','Linked from'],['out','Links to']]) {
+      if (direction !== 'all' && direction !== key) continue;
+      const ids = paths.get(highlighted)[key];
+      const heading = document.createElement('h3');
+      heading.className = key;
+      heading.append(one('.directions div:'+ (key==='in'?'last':'first') +'-child h3 svg').cloneNode(true),title+' ('+ids.length+')');
+      list.append(heading);
+      ids.forEach(k => list.append(jumpButton(k,false)));
+    }
+    if (total === 0) {
+      const none = document.createElement('p');
+      none.textContent = degree(highlighted) ? 'No links in this direction.' : 'No direct links in this edition.';
+      list.append(none);
+    }
+  }
+  function narrow() {
+    const words = fold(filter.value).split(' ').filter(Boolean);
+    let count = 0;
+    for (const [key,button] of entries) {
+      const index = fold(nameOf(key)+' '+button.dataset.person+' '+key);
+      button.parentElement.hidden = !words.every(term => index.includes(term));
+      if (!button.parentElement.hidden) count++;
+    }
+    one('#no-records').hidden = count !== 0;
+    one('#pick-total').textContent = count + (count === 1 ? ' record' : ' records');
+  }
+  function revealSelection() {
+    const active = entries.get(selected);
+    if (active.parentElement.hidden) return;
+    const list = active.closest('ul');
+    const top = active.offsetTop;
+    if (top < list.scrollTop || top + active.offsetHeight > list.scrollTop + list.clientHeight) {
+      list.scrollTop = top - Math.max(0, (list.clientHeight - active.offsetHeight) / 2);
+    }
+  }
+  function display(write=true) {
+    panels.forEach(panel => {panel.hidden = panel.dataset.viewPanel !== mode;});
+    all('[data-view]').forEach(button => button.setAttribute('aria-pressed',String(mode === button.dataset.view)));
+    choices.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.pick === selected)));
+    all('[data-record]').forEach(group => {group.hidden = group.dataset.record !== selected;});
+    if (mode === 'explore') {
+      revealSelection();
+      one('#map-status').textContent = 'Showing connections for '+nameOf(selected);
+    }
+    if (mode === 'map') {layout();highlight();if (highlighted) revealNode(highlighted);}
+    const url = new URL(location.pathname,location.origin);
+    if (mode !== 'map') url.searchParams.set('view',mode);
+    if (mode === 'explore' || (mode === 'map' && highlighted)) url.searchParams.set('record',mode === 'map' ? highlighted : selected);
+    if (mode==='map' && highlighted && direction!=='all') url.searchParams.set('direction',direction);
+    if (mode==='map' && target) url.searchParams.set('to',target);
+    one('.switchbar [data-copy]').dataset.copy = url.href;
+    if (write) history.replaceState(null,'',url);
+  }
+  function focusRecord(key,follow) {
+    selected = key;
+    if (follow) {filter.value = '';narrow();}
+    display();
+    if (follow || matchMedia('(max-width:760px)').matches) {
+      one('.focus-panel').focus({preventScroll:true});
+      one('.focus-panel').scrollIntoView({block:'nearest'});
+    }
+  }
+  function restoreView() {
+    const params = new URLSearchParams(location.search);
+    const id = params.get('record');
+    selected = entries.has(id) ? id : initial;
+    mode = ['links','explore'].includes(params.get('view')) ? params.get('view') : 'map';
+    direction = entries.has(id) && ['in','out'].includes(params.get('direction')) ? params.get('direction') : 'all';
+    highlighted = mode === 'map' && entries.has(id) ? id : '';
+    const to = params.get('to');
+    target = highlighted && entries.has(to) && id!==to ? to : '';
+    if (target) direction='all';
+    filter.value = '';
+    narrow();display(false);
+  }
+  all('[data-view]').forEach(button => button.addEventListener('click', () => {
+    if (mode==='explore') {highlighted=selected;direction='all';target='';}
+    mode = button.dataset.view;
+    if (mode === 'explore') {
+      filter.value = '';
+      narrow();
+    }
+
+    display();
+  }));
+  filter.addEventListener('input',narrow);
+  filter.addEventListener('keydown',e => {
+    if (e.key === 'Enter') {
+      const match = choices.find(button => !button.parentElement.hidden);
+      if (match) focusRecord(match.dataset.pick,false);
+    }
+  });
+  choices.forEach(button => button.addEventListener('click',() => focusRecord(button.dataset.pick,false)));
+  all('[data-follow]').forEach(button => button.addEventListener('click',() => focusRecord(button.dataset.follow,true)));
+  // Store coordinates in graph units, independent of the current viewport.
+  let width, height, portrait;
+  let scale = 1, left = 0, top = 0;
+  const positions = new Map();
+  const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
+  function draw() {
+    for (const [k,node] of nodes) {
+      const {x,y} = positions.get(k);
+      node.setAttribute('transform','translate('+x+' '+y+')');
+    }
     for (const edge of edges) {
       const {from,to} = edge.dataset;
-      if (from === chosen) { linked.add(to); outgoing.push(names.get(to)); }
-      if (to === chosen) { linked.add(from); incoming.push(names.get(from)); }
-      edge.classList.toggle('faint',Boolean(chosen && from !== chosen && to !== chosen));
+      const a = positions.get(from), b = positions.get(to);
+      const dx = b.x-a.x, dy = b.y-a.y;
+      const dist = Math.max(1,Math.hypot(dx,dy));
+      const bend = paths.get(to).out.includes(from) ? 37 : Math.min(30,dist*.09);
+      const cx = (a.x+b.x)/2 - dy*bend/dist;
+      const cy = (a.y+b.y)/2 + dx*bend/dist;
+      // Clip each end to the rim along the curve's tangent.
+      function end(p,pad) {
+        const k = (p.r+pad)/Math.max(1,Math.hypot(cx-p.x,cy-p.y));
+        return (p.x+(cx-p.x)*k)+' '+(p.y+(cy-p.y)*k);
+      }
+      edge.setAttribute('d','M'+end(a,1)+' Q'+cx+' '+cy+' '+end(b,5));
     }
-    all('[data-node]').forEach(a=>{
-      a.classList.toggle('selected',a.dataset.node === chosen);
-      a.classList.toggle('faint',Boolean(chosen && !linked.has(a.dataset.node)));
+  }
+  function transform() {
+    left = clamp(left,Math.min(0,width*(1-scale))-width*.35,Math.max(0,width*(1-scale))+width*.35);
+    top = clamp(top,Math.min(0,height*(1-scale))-height*.35,Math.max(0,height*(1-scale))+height*.35);
+    scene.setAttribute('transform','translate('+left+' '+top+') scale('+scale+')');
+    plot.classList.toggle('magnified',scale>1);
+    one('#fit').textContent = Math.round(scale*100)+'%';
+    one('#zoom-in').disabled = scale >= 4;
+    one('#zoom-out').disabled = scale <= .65;
+  }
+  function fit() {scale=1;left=0;top=0;transform();}
+  function layout(reset=false) {
+    if (!plot.clientWidth) return;
+    const small = plot.clientWidth < 610;
+    if (!reset && small === portrait) return;
+    portrait = small;
+    width = small ? 408 : 840;
+    height = small ? 688 : 475;
+    plot.classList.toggle('portrait',small);
+    plot.setAttribute('viewBox','0 0 '+width+' '+height);
+    for (const [k,node] of nodes) {
+      const {x,y,u,v,side} = node.dataset;
+      const r = Number(node.querySelector('.core').getAttribute('r'));
+      const above = small ? (+v===86 || (+v===213 && +u===98) || (+v===366 && +u===310)) : side === 'above';
+      node.querySelector('.caption').setAttribute('transform','translate(0 '+(above ? -r-33 : r+24)+')');
+      positions.set(k,{x:Number(small?u:x),y:Number(small?v:y),r,above});
+    }
+    fit();draw();
+  }
+  new ResizeObserver(() => layout()).observe(plot);
+  function zoom(factor,x=width/2,y=height/2) {
+    const next = clamp(scale*factor,.65,4);
+    left = x-(x-left)*next/scale;
+    top = y-(y-top)*next/scale;
+    scale=next;transform();
+  }
+  function revealNode(k) {
+    const p = positions.get(k);
+    if (!p) return;
+    const x = p.x*scale+left, y = p.y*scale+top;
+    if (x < 88 || x > width-88 || y < 76 || y > height-76) {
+      left=width/2-p.x*scale;top=height/2-p.y*scale;transform();
+    }
+  }
+  function point(e) {
+    return new DOMPoint(e.clientX,e.clientY).matrixTransform(plot.getScreenCTM().inverse());
+  }
+  const touches = new Map();
+  let drag, moved=false;
+  const distance = (a,b) => Math.hypot(b.x-a.x,b.y-a.y);
+  plot.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || touches.size >= 2) return;
+    const p=point(e);
+    touches.set(e.pointerId,p);
+    const node=e.target.closest('[data-node]');
+    // Capture on the original target so simple taps still activate the record.
+    (node || plot).setPointerCapture(e.pointerId);
+    const key=node?.dataset.node;
+    drag={key,start:p,origin:{...positions.get(key)},left,top};
+    moved=touches.size > 1;
+  });
+  plot.addEventListener('pointermove', e => {
+    const prev=touches.get(e.pointerId);
+    if (!prev) return;
+    const p=point(e);
+    touches.set(e.pointerId,p);
+    if (touches.size===2) {
+      const other=[...touches.values()].find(v=>v!==p);
+      zoom(distance(p,other)/Math.max(1,distance(prev,other)),other.x,other.y);
+      return;
+    }
+    if (!drag || (!moved && distance(drag.start,p)<4)) return;
+    moved=true;
+    plot.classList.add('dragging');
+    const dx=p.x-drag.start.x, dy=p.y-drag.start.y;
+    if (!drag.key) {
+      left=drag.left+dx;top=drag.top+dy;transform();
+    } else {
+      const n=positions.get(drag.key);
+      n.x=clamp(drag.origin.x+dx/scale,94,width-94);
+      n.y=clamp(drag.origin.y+dy/scale,n.above?75:32,height-(n.above?32:75));
+      draw();
+    }
+  });
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+    plot.addEventListener(type,e => {
+      if (touches.delete(e.pointerId)) {drag=null;plot.classList.remove('dragging');}
     });
-    all('[data-key]').forEach(li=>li.classList.toggle('connected',Boolean(chosen && linked.has(li.dataset.key))));
-    statusLine.textContent = chosen ? [names.get(chosen)+'.',outgoing.length ? 'Links to '+outgoing.join(' · ')+'.' : '',incoming.length ? 'Linked from '+incoming.join(' · ')+'.' : '', linked.size === 1 ? 'No direct connections in this edition.' : ''].filter(Boolean).join(' ') : original;
-  }));
+  }
+  plot.addEventListener('wheel',e => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    const p=point(e);
+    zoom(Math.exp(-e.deltaY*.01),p.x,p.y);
+  },{passive:false});
+  plot.addEventListener('keydown',e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    switch (e.key) {
+      case '+': case '=': zoom(1.25); break;
+      case '-': zoom(.8); break;
+      case '0': fit(); break;
+      case 'ArrowLeft': left+=45;transform();break;
+      case 'ArrowRight': left-=45;transform();break;
+      case 'ArrowUp': top+=45;transform();break;
+      case 'ArrowDown': top-=45;transform();break;
+      default:return;
+    }
+    e.preventDefault();
+  });
+  one('#fit').onclick = fit;
+  one('#zoom-in').onclick = () => zoom(1.25);
+  one('#zoom-out').onclick = () => zoom(.8);
+  one('#reset-map').onclick = () => {layout(true);pickNode('');};
+  const expand = one('#expand-map');
+  function enlarge(active) {
+    network.classList.toggle('enlarged',active);
+    expand.setAttribute('aria-pressed',String(active));
+    expand.title = active ? 'Exit expanded graph' : 'Expand graph';
+    expand.setAttribute('aria-label',expand.title);
+    for (const child of all('body > header, body > footer, .skip, main > :not(.network,.sr)')) child.inert=active;
+    expand.focus({preventScroll:true});
+    network.scrollTop=0;
+    layout();
+  }
+  expand.onclick = () => enlarge(!network.classList.contains('enlarged'));
+  document.addEventListener('keydown',e => {
+    if (e.key!=='Escape' || mode!=='map') return;
+    if (network.classList.contains('enlarged')) enlarge(false);
+    else pickNode('');
+  });
+
+  function pickNode(k) {
+    target='';
+    highlighted=k;
+    if (k) selected=k;
+    else direction='all';
+    display();
+    one('#inspect').scrollTop=0;
+    if (k && plot.getBoundingClientRect().bottom < 80) plot.scrollIntoView({block:'center'});
+  }
+  for (const [k,node] of nodes) {
+    const toggle=() => pickNode(k===highlighted ? '' : k);
+    node.addEventListener('click',e => {if (!moved || !e.detail) toggle();});
+    node.addEventListener('keydown',e => {
+      if (e.key==='Enter'||e.key===' ') {e.preventDefault();toggle();}
+    });
+    node.addEventListener('focus',() => {if (node.matches(':focus-visible') && !touches.size) revealNode(k);});
+  }
+  function trace(to) {
+    target=to;
+    direction='all';
+    fit();display();
+    one('#inspect').scrollTop=0;
+  }
+  destination.onchange = () => trace(destination.value);
+  one('#reverse').onclick = () => {
+    const from = highlighted;
+    selected=highlighted=target;
+    trace(from);
+  };
+  one('#end-route').onclick = () => {trace('');destination.focus({preventScroll:true});};
+  locate.onchange = () => pickNode(locate.value);
+  one('#show-all').onclick = () => {pickNode('');locate.focus({preventScroll:true});};
+  all('[data-direction]').forEach(b => b.onclick = () => {direction=b.dataset.direction;display();});
+  restoreView();
+  window.addEventListener('popstate',restoreView);
 }
