@@ -1,0 +1,37 @@
+name: Appeal
+description: Ask for reconsideration of a decision with new evidence.
+title: "[PIRR] Appeal — "
+labels: ["Appeal", "Received"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        **This request and your GitHub profile will be public.** Use only public material you have permission to share. Omit personal contact details, private case numbers, drafts, correspondence, credentials and attachments. [Read the criteria](https://registry.museumofone.art/apply/) before submitting. A request creates no registry entry.
+  - type: input
+    id: field-0
+    attributes:
+      label: "Earlier request"
+      description: "Give the public request number."
+    validations:
+      required: true
+  - type: textarea
+    id: field-1
+    attributes:
+      label: "Grounds for reconsideration"
+      description: "Explain what changed and how the work meets the criteria."
+    validations:
+      required: true
+  - type: input
+    id: field-2
+    attributes:
+      label: "Public evidence"
+      description: "Give a public source."
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm-public
+    attributes:
+      label: Public submission
+      options:
+        - label: I have checked for existing records and requests. I have permission to share this material publicly and have omitted confidential information.
+          required: true

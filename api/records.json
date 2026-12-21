@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "edition": 1,
+  "date": "2026-12-21",
+  "records": [
+    {
+      "id": "moo-program-cea97d3424057b2f28700b16",
+      "title": "Aesthetics, Experience, and Art-Historical Mediation",
+      "type": "PIRR programme reference",
+      "stage": "In development",
+      "url": "https://registry.museumofone.art/reference/moo-program-cea97d3424057b2f28700b16/",
+      "metadata": "https://registry.museumofone.art/reference/moo-program-cea97d3424057b2f28700b16/record.json",
+      "linked_data": "https://registry.museumofone.art/reference/moo-program-cea97d3424057b2f28700b16/record.jsonld"
+    },
+    {
+      "id": "moo-program-2b3ad664cbd92f69b862db8c",
+      "title": "Alexander Viktorovich Markov: Critical Language and Lasting Correction",
+      "type": "PIRR programme reference",
+      "stage": "In development",
+      "url": "https://registry.museumofone.art/reference/moo-program-2b3ad664cbd92f69b862db8c/",
+      "metadata": "https://registry.museumofone.art/reference/moo-program-2b3ad664cbd92f69b862db8c/record.json",
+      "linked_data": "https://registry.museumofone.art/reference/moo-program-2b3ad664cbd92f69b862db8c/record.jsonld"
+    },
+    {
+      "id": "pir-prj-br3k2hk9",
+      "title": "Historical Explanation and Chinese Art Historiography",
+      "type": "PIRR project ID",
+      "stage": "In development",
+      "url": "https://registry.museumofone.art/id/pir-prj-br3k2hk9/",
+      "metadata": "https://registry.museumofone.art/id/pir-prj-br3k2hk9/record.json",
+      "linked_data": "https://registry.museumofone.art/id/pir-prj-br3k2hk9/record.jsonld"
+    },
+    {
+      "id": "moo-program-fc96d462c463652ce260cd27",
+      "title": "Reiko Tomii: Operation and Historical Answerability",
+      "type": "PIRR programme reference",
+      "stage": "In development",
+      "url": "https://registry.museumofone.art/reference/moo-program-fc96d462c463652ce260cd27/",
+      "metadata": "https://registry.museumofone.art/reference/moo-program-fc96d462c463652ce260cd27/record.json",
+      "linked_data": "https://registry.museumofone.art/reference/moo-program-fc96d462c463652ce260cd27/record.jsonld"
+    },
+    {
+      "id": "pir-prj-pyp5yx3w",
+      "title": "Phenomenological Methods and Diagnostic Reading",
+      "type": "PIRR project ID",
+      "stage": "Continuing research",
+      "url": "https://registry.museumofone.art/id/pir-prj-pyp5yx3w/",
+      "metadata": "https://registry.museumofone.art/id/pir-prj-pyp5yx3w/record.json",
+      "linked_data": "https://registry.museumofone.art/id/pir-prj-pyp5yx3w/record.jsonld"
+    },
+    {
+      "id": "pir-prj-tm25bxam",
+      "title": "Encounter Differential",
+      "type": "PIRR project ID",
+      "stage": "In development",
+      "url": "https://registry.museumofone.art/id/pir-prj-tm25bxam/",
+      "metadata": "https://registry.museumofone.art/id/pir-prj-tm25bxam/record.json",
+      "linked_data": "https://registry.museumofone.art/id/pir-prj-tm25bxam/record.jsonld"
+    },
+    {
+      "id": "pir-prj-xxptp6ty",
+      "title": "Post-Interpretive Curatorial/Museum Research",
+      "type": "PIRR project ID",
+      "stage": "In development",
+      "url": "https://registry.museumofone.art/id/pir-prj-xxptp6ty/",
+      "metadata": "https://registry.museumofone.art/id/pir-prj-xxptp6ty/record.json",
+      "linked_data": "https://registry.museumofone.art/id/pir-prj-xxptp6ty/record.jsonld"
+    },
+    {
+      "id": "pir-prj-dd7kt5rw",
+      "title": "Witness, Material Presence, and Cultural Memory",
+      "type": "PIRR project ID",
+      "stage": "Continuing research",
+      "url": "https://registry.museumofone.art/id/pir-prj-dd7kt5rw/",
+      "metadata": "https://registry.museumofone.art/id/pir-prj-dd7kt5rw/record.json",
+      "linked_data": "https://registry.museumofone.art/id/pir-prj-dd7kt5rw/record.jsonld"
+    },
+    {
+      "id": "moo-program-ccb726880981ccbeb400023c",
+      "title": "Threads of Sand: Arabic Translation",
+      "type": "PIRR programme reference",
+      "stage": "In development",
+      "url": "https://registry.museumofone.art/reference/moo-program-ccb726880981ccbeb400023c/",
+      "metadata": "https://registry.museumofone.art/reference/moo-program-ccb726880981ccbeb400023c/record.json",
+      "linked_data": "https://registry.museumofone.art/reference/moo-program-ccb726880981ccbeb400023c/record.jsonld"
+    },
+    {
+      "id": "pir-prj-xgd6wb9d",
+      "title": "Intellectual History and Conceptual Development",
+      "type": "PIRR project ID",
+      "stage": "Continuing research",
+      "url": "https://registry.museumofone.art/id/pir-prj-xgd6wb9d/",
+      "metadata": "https://registry.museumofone.art/id/pir-prj-xgd6wb9d/record.json",
+      "linked_data": "https://registry.museumofone.art/id/pir-prj-xgd6wb9d/record.jsonld"
+    }
+  ]
+}

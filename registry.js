@@ -453,7 +453,9 @@ if (picker) {
     if (!reset && small === portrait) return;
     portrait = small;
     width = small ? 408 : 840;
-    height = small ? 688 : 475;
+    const extra=[...nodes.values()].filter(el=>Number(el.dataset.v)>688).length;
+    height = small ? 688+Math.ceil(extra/2)*130 : 475+Math.ceil(extra/4)*130;
+    plot.style.aspectRatio=width+' / '+height;
     plot.classList.toggle('portrait',small);
     plot.setAttribute('viewBox','0 0 '+width+' '+height);
     for (const [k,node] of nodes) {
@@ -620,7 +622,7 @@ if (requests.length) {
     if (location.hash!=='#private' && location.hash) one('.request-nav').scrollIntoView({block:'start'});
   }
   if (known) {
-    for (const part of all('.request:not(#project)')) {
+    for (const part of all('.request:not(#project):not(#appeal)')) {
       const record = part.querySelector('.apply-id');
       record.hidden = false;
       record.querySelector('code').textContent = key;
@@ -691,4 +693,46 @@ if (lookup) {
     const id=ticket.value.replace(/^#/,'');
     if (/^[1-9][0-9]{0,9}$/.test(id)) checkStatus(id);
   });
+}
+const board=one('#board');
+if(board){
+  const input=one('#find-decision');
+  const displayRequests=async()=>{
+    const history=await fetch('/data/decisions.json').then(r=>r.json());
+    const rows=new Map();
+    for(const entry of history)rows.set(entry.number,entry);
+    let available=true;
+    try{
+      const r=await fetch('https://api.github.com/repos/MuseumofOne/registry/issues?state=open&per_page=100',{credentials:'omit',referrerPolicy:'no-referrer'});
+      if(!r.ok)throw Error();
+      for(const item of await r.json()){
+        if(item.pull_request||rows.has(item.number)||!Number.isSafeInteger(item.number))continue;
+        const label=all('.review-steps li').map(e=>e.dataset.stage).find(s=>item.labels.some(l=>l.name===s));
+        rows.set(item.number,{number:item.number,date:item.created_at.slice(0,10),status:label||'Received'});
+      }
+    }catch{available=false;}
+    function show(){
+      const records=[...rows.values()].filter(e=>fold('#'+e.number+' '+e.status).includes(fold(input.value)));
+      board.replaceChildren();
+      const notice=document.createElement('p');
+      notice.textContent=(available?'Showing recent open requests and recorded decisions.':'Live queue unavailable. Showing recorded decisions only.')+' Matches: '+records.length;
+      board.append(notice);
+      for(const entry of records.sort((a,b)=>b.number-a.number)){
+        const el=document.createElement('article');
+        const link=document.createElement('a');
+        link.href='https://github.com/MuseumofOne/registry/issues/'+entry.number;
+        link.textContent='#'+entry.number+' · '+entry.status;
+        el.append(link,' · '+entry.date);
+        if(entry.reason){const text=document.createElement('p');text.textContent=entry.reason;el.append(text);}
+        if(entry.record){
+          const record=document.createElement('a');
+          record.href=(entry.record.startsWith('pir-')?'/id/':'/reference/')+encodeURIComponent(entry.record)+'/';
+          record.textContent='Open '+entry.record;el.append(record);
+        }
+        board.append(el);
+      }
+    }
+    input.oninput=show;show();
+  };
+  displayRequests().catch(()=>{board.textContent='Use the GitHub links above for current decisions.';});
 }

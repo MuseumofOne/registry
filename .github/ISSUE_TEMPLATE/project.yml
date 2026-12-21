@@ -24,40 +24,75 @@ body:
   - type: input
     id: field-2
     attributes:
-      label: "Responsibility and stage"
-      description: "Give public credits, roles, your relationship to the work and its current stage."
+      label: "Public credits"
+      description: "List authorised names and roles. State your relationship to the work."
+    validations:
+      required: true
+  - type: input
+    id: field-3
+    attributes:
+      label: "Research stage"
+      description: "In development, Continuing research or Completed."
+    validations:
+      required: true
+  - type: input
+    id: field-4
+    attributes:
+      label: "Research form"
+      description: "What kind of research is this?"
     validations:
       required: true
   - type: textarea
-    id: field-3
+    id: field-5
+    attributes:
+      label: "Research method"
+      description: "Describe the steps another researcher could follow."
+    validations:
+      required: true
+  - type: textarea
+    id: field-6
+    attributes:
+      label: "Public output"
+      description: "A stable public link to an output or example."
+    validations:
+      required: false
+  - type: textarea
+    id: field-7
+    attributes:
+      label: "Identifiers and outputs"
+      description: "List public ORCID, ROR, Wikidata or DOI links where relevant."
+    validations:
+      required: false
+  - type: textarea
+    id: field-8
     attributes:
       label: "Research question and method"
       description: "What are you investigating? Describe how you work and what the project produces."
     validations:
       required: true
   - type: textarea
-    id: field-4
+    id: field-9
     attributes:
       label: "Encounter and evidence"
       description: "Describe one specific work, encounter or document. Distinguish first-hand observations, attributed testimony and inferences. Cite a public example."
     validations:
       required: true
   - type: textarea
-    id: field-5
+    id: field-10
     attributes:
       label: "Post-interpretive practice"
       description: "Which principle of Post-Interpretive Criticism informs this project? Show a specific decision it changed. What did you revise, withhold or qualify, and why?"
     validations:
       required: true
   - type: textarea
-    id: field-6
+    id: field-11
     attributes:
       label: "Limits and accountability"
       description: "Which claims remain unresolved? How do you handle permissions, the people represented and evidence that might change your account?"
     validations:
       required: true
   - type: textarea
-    id: field-7
+    id: field-12
     attributes:
       label: "Related records"
       description: "Give existing PIRR IDs, direction and a public source for each proposed link. Leave blank if none."

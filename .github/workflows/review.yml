@@ -1,0 +1,98 @@
+name: PIRR public review
+on:
+  issues:
+    types: [opened, reopened]
+  push:
+    branches: [main]
+    paths: ['data/decisions.json', '.github/workflows/review.yml']
+  workflow_dispatch:
+permissions:
+  issues: write
+  contents: read
+concurrency:
+  group: pirr-review-${{ github.event.issue.number || 'release' }}
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Assign public requests and confirm verified outcomes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        shell: python
+        run: |
+          if __name__=='__main__':
+              import json,os,time,re,urllib.request,urllib.error,base64
+              repo='https://api.github.com/repos/MuseumofOne/registry'
+              site='https://registry.museumofone.art'
+              def api(suffix,method='GET',body=None):
+                  headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'}
+                  data=json.dumps(body).encode() if body is not None else None
+                  with urllib.request.urlopen(urllib.request.Request(repo+suffix,headers=headers,data=data,method=method),timeout=20) as response:
+                      return json.load(response)
+              def live(path,attempt=0):
+                  with urllib.request.urlopen(site+path+'?edition='+os.environ['GITHUB_SHA']+'&attempt='+str(attempt),timeout=15) as r:
+                      return json.load(r)
+              num=os.getenv('NUMBER')
+              if num:
+                  assert num.isdecimal()
+                  path='/issues/'+num
+                  api(path+'/assignees','POST',{'assignees':['DorianValeArt']})
+                  if not any(x['name']=='Received' for x in api(path)['labels']):
+                      api(path+'/labels','POST',{'labels':['Received']})
+              else:
+                  sha=os.environ['GITHUB_SHA']
+                  blob=api('/contents/data/decisions.json?ref='+sha)
+                  events=json.loads(base64.b64decode(blob['content']))
+                  latest={e['number']:e for e in events}
+                  if not latest: raise SystemExit(0)
+                  for attempt in range(36):
+                      try:
+                          if live('/data/decisions.json',attempt)==events:
+                              index=live('/api/records.json',attempt)
+                              if index['edition']>=events[-1]['edition']:break
+                      except (urllib.error.URLError,ValueError):pass
+                      time.sleep(8)
+                  else:raise RuntimeError('Live decision readback failed')
+                  stages=['Received','In review','Needs evidence','Accepted','Published','Declined','duplicate']
+                  # Reconcile only current open requests. Never read a submitted body into a command.
+                  for page in range(1,101):
+                      batch=api('/issues?state=open&per_page=100&page='+str(page))
+                      if page==1: opened=[]
+                      opened.extend(item['number'] for item in batch if 'pull_request' not in item)
+                      if len(batch)<100:break
+                  for n in opened:
+                      if n not in latest:continue
+                      e=latest[n]
+                      assert type(n) is int and n>0
+                      status=e['status']
+                      path='/issues/'+str(n)
+                      suffix=''
+                      if status=='Published':
+                          key=e['record']
+                          assert re.fullmatch(r'pir-prj-[a-zA-Z0-9]{8}|moo-program-[a-z0-9]{24}',key)
+                          route=('/id/' if key.startswith('pir-') else '/reference/')+key+'/'
+                          assert live(route+'record.json',attempt)['id']==key
+                          assert any(row['id']==key and row['url']==site+route for row in index['records'])
+                          assert any(row['id']==key for row in live('/data/records.json',attempt)['records'])
+                          suffix='\n\n[Open the record]('+site+route+')'
+                      label='duplicate' if status=='Duplicate' else status
+                      assert label in stages
+                      issue=api(path)
+                      if issue['state']!='open' or issue.get('pull_request'):continue
+                      labels=[l['name'] for l in issue['labels'] if l['name'] not in stages]+[label]
+                      tag='<!-- PIRR edition '+str(e['edition'])+' -->'
+                      answer='**PIRR · '+status+'**\n\n'+e['reason']+suffix+'\n\n[Review history]('+site+'/requests/#decisions) · [Edition](https://github.com/MuseumofOne/registry/commit/'+sha+')\n'+tag
+                      def posted():
+                          for page in range(1,101):
+                              comments=api(path+'/comments?per_page=100&page='+str(page))
+                              if any(c['user']['login']=='github-actions[bot]' and tag in c['body'] for c in comments):return True
+                              if len(comments)<100:return False
+                          raise RuntimeError('Review long discussion before replying')
+                      if not posted():
+                          api(path+'/comments','POST',{'body':answer})
+                      if sorted(labels)!=sorted(l['name'] for l in issue['labels']):api(path+'/labels','PUT',{'labels':labels})
+                      if status in ('Published','Declined','Duplicate'):
+                          api(path,'PATCH',{'state':'closed','state_reason':'completed' if status=='Published' else 'not_planned'})

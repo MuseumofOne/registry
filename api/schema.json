@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://registry.museumofone.art/api/schema.json",
+  "title": "PIRR public record",
+  "type": "object",
+  "required": [
+    "url",
+    "id",
+    "type",
+    "title",
+    "stage",
+    "form",
+    "responsibility",
+    "question",
+    "source",
+    "outputs",
+    "links",
+    "related"
+  ],
+  "properties": {
+    "url": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "string"
+    },
+    "form": {
+      "type": "string"
+    },
+    "responsibility": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "outputs": {
+      "type": "string"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "title"
+        ]
+      }
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "method": {
+      "type": "string"
+    },
+    "practice": {
+      "type": "string"
+    },
+    "materials": {
+      "type": "string"
+    },
+    "person": {
+      "type": "string"
+    },
+    "institution": {
+      "type": "string"
+    },
+    "orcid": {
+      "type": "string"
+    },
+    "ror": {
+      "type": "string"
+    },
+    "wikidata": {
+      "type": "string"
+    },
+    "doi": {
+      "type": "string"
+    },
+    "registered": {
+      "type": "string"
+    },
+    "external": {
+      "type": "boolean"
+    },
+    "request": {
+      "type": "integer"
+    },
+    "relations": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}
