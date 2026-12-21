@@ -1,0 +1,72 @@
+name: Project application
+description: Apply to register a project grounded in post-interpretive practice.
+title: "[PIRR] Project application — "
+labels: ["Project application", "Received"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        **This request and your GitHub profile will be public.** Use only public material you have permission to share. Omit personal contact details, private case numbers, drafts, correspondence, credentials and attachments. [Read the criteria](https://registry.museumofone.art/apply/) before submitting. A request creates no registry entry.
+  - type: input
+    id: field-0
+    attributes:
+      label: "Project title"
+      description: "Use the public title of one project."
+    validations:
+      required: true
+  - type: input
+    id: field-1
+    attributes:
+      label: "Public source"
+      description: "Link to a public project page, catalogue, publication or DOI that documents this work."
+    validations:
+      required: true
+  - type: input
+    id: field-2
+    attributes:
+      label: "Responsibility and stage"
+      description: "Give public credits, roles, your relationship to the work and its current stage."
+    validations:
+      required: true
+  - type: textarea
+    id: field-3
+    attributes:
+      label: "Research question and method"
+      description: "What are you investigating? Describe how you work and what the project produces."
+    validations:
+      required: true
+  - type: textarea
+    id: field-4
+    attributes:
+      label: "Encounter and evidence"
+      description: "Describe one specific work, encounter or document. Distinguish first-hand observations, attributed testimony and inferences. Cite a public example."
+    validations:
+      required: true
+  - type: textarea
+    id: field-5
+    attributes:
+      label: "Post-interpretive practice"
+      description: "Which principle of Post-Interpretive Criticism informs this project? Show a specific decision it changed. What did you revise, withhold or qualify, and why?"
+    validations:
+      required: true
+  - type: textarea
+    id: field-6
+    attributes:
+      label: "Limits and accountability"
+      description: "Which claims remain unresolved? How do you handle permissions, the people represented and evidence that might change your account?"
+    validations:
+      required: true
+  - type: textarea
+    id: field-7
+    attributes:
+      label: "Related records"
+      description: "Give existing PIRR IDs, direction and a public source for each proposed link. Leave blank if none."
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm-public
+    attributes:
+      label: Public submission
+      options:
+        - label: I have checked for existing records and requests. I have permission to share this material publicly and have omitted confidential information.
+          required: true

@@ -1,0 +1,37 @@
+name: Record correction
+description: Correct a public title, attribution, stage, source or other field.
+title: "[PIRR] Record correction — "
+labels: ["Record correction", "Received"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        **This request and your GitHub profile will be public.** Use only public material you have permission to share. Omit personal contact details, private case numbers, drafts, correspondence, credentials and attachments. [Read the criteria](https://registry.museumofone.art/apply/) before submitting. A request creates no registry entry.
+  - type: input
+    id: field-0
+    attributes:
+      label: "PIRR record"
+      description: "Paste the exact public identifier or record URL."
+    validations:
+      required: true
+  - type: textarea
+    id: field-1
+    attributes:
+      label: "Requested change"
+      description: "Which public field should change? Give the current and proposed wording and your reason."
+    validations:
+      required: true
+  - type: input
+    id: field-2
+    attributes:
+      label: "Evidence"
+      description: "Link to a public source that supports the change."
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm-public
+    attributes:
+      label: Public submission
+      options:
+        - label: I have checked for existing records and requests. I have permission to share this material publicly and have omitted confidential information.
+          required: true

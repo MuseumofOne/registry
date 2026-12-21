@@ -1,0 +1,31 @@
+name: Set up PIRR review labels
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/curation.yml']
+permissions:
+  issues: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Create missing review labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import json, os, urllib.request
+          url = 'https://api.github.com/repos/MuseumofOne/registry/labels'
+          headers = {'Authorization':'Bearer '+os.environ['GH_TOKEN'], 'Accept':'application/vnd.github+json','Content-Type':'application/json'}
+          def call(url, body=None):
+              with urllib.request.urlopen(urllib.request.Request(url, data=body, headers=headers),timeout=12) as r:
+                  return json.load(r)
+          existing = {item['name'].lower() for item in call(url+'?per_page=100')}
+          labels = {"Received": ["dbe9f7", "The request has a public number and awaits a first check."], "In review": ["b6e1ec", "The registry is checking identity, sources and relevance to the method."], "Needs evidence": ["ffe1a0", "A reviewer has asked for clarification or a public source."], "Accepted": ["9ae0c6", "The change has been approved and awaits publication."], "Published": ["006966", "The approved record or change is live. Follow the link in the decision."], "Declined": ["eed0cd", "The reviewer has explained why the request cannot proceed."], "Project application": ["244b70", "Apply to register a project grounded in post-interpretive practice."], "Record correction": ["244b70", "Correct a public title, attribution, stage, source or other field."], "Connection request": ["244b70", "Add, correct or remove a directed reference between two public records."]}
+          for name,(color,description) in labels.items():
+              if name.lower() not in existing:
+                  body = json.dumps(dict(name=name,color=color,description=description[:100])).encode()
+                  call(url,body)
+              print(name)

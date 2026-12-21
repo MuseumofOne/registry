@@ -182,7 +182,7 @@ all('.file-tools [aria-controls]').forEach(button => button.addEventListener('cl
   button.setAttribute('aria-expanded',String(!sample.hidden));
   button.lastChild.textContent = sample.hidden ? 'Preview' : 'Hide preview';
 }));
-const sections = all('.subnav a');
+const sections = all('.subnav:not(.request-nav) a');
 if (sections.length) {
   const update = () => {
     const target = document.getElementById(location.hash.slice(1));
@@ -602,4 +602,93 @@ if (picker) {
   all('[data-direction]').forEach(b => b.onclick = () => {direction=b.dataset.direction;display();});
   restoreView();
   window.addEventListener('popstate',restoreView);
+}
+
+// Public requests are made on GitHub. Never collect applicant text here.
+const requests = all('[data-request]');
+if (requests.length) {
+  const key = new URLSearchParams(location.search).get('record');
+  const known = all('.record-option').some(el => el.dataset.id === key);
+  function showRequest() {
+    const current = requests.find(a => a.hash === location.hash) || requests[0];
+    requests.forEach(link => {
+      if (link===current) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+      document.getElementById(link.dataset.request).hidden = link!==current;
+    });
+    one('#criteria').hidden = current.dataset.request!=='project';
+    if (location.hash!=='#private' && location.hash) one('.request-nav').scrollIntoView({block:'start'});
+  }
+  if (known) {
+    for (const part of all('.request:not(#project)')) {
+      const record = part.querySelector('.apply-id');
+      record.hidden = false;
+      record.querySelector('code').textContent = key;
+      record.querySelector('button').dataset.copy = key;
+      const link = part.querySelector('.issue-form');
+      link.href += '&field-0='+encodeURIComponent(key);
+    }
+  }
+  requests.forEach(link => link.addEventListener('click',e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const url=new URL(location.href);
+    url.hash=link.hash;
+    history.pushState(null,'',url);
+    showRequest();
+  }));
+  showRequest();
+  window.addEventListener('hashchange',showRequest);
+}
+const lookup = one('#lookup');
+if (lookup) {
+  const ticket=one('#ticket');
+  const status=one('#request-status');
+  const summary=one('#request-summary');
+  const github=one('#request-link');
+  const stages=all('.review-steps li').map(el=>el.dataset.stage);
+  const types=JSON.parse(lookup.dataset.types);
+  let current;
+  async function checkStatus(id) {
+    if (current) current.abort();
+    const call = new AbortController();
+    current=call;
+    const timeout=setTimeout(()=>call.abort(),9000);
+    github.href='https://github.com/MuseumofOne/registry/issues/'+id;
+    status.hidden=false;
+    summary.textContent='Checking request #'+id+'…';
+    try {
+      const response=await fetch('https://api.github.com/repos/MuseumofOne/registry/issues/'+id,{
+        credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:call.signal
+      });
+      if (current!==call) return;
+      if (response.status===404) {
+        summary.textContent='No public request found for #'+id+'. Check the number on GitHub.';
+        return;
+      }
+      if (!response.ok) throw Error();
+      const issue=await response.json();
+      if (current!==call) return;
+      if (issue.pull_request || String(issue.number)!==id) {
+        summary.textContent='This number does not identify a public request.';
+        return;
+      }
+      // Show only known labels and a formatted date. Never display user-provided content.
+      const labels=issue.labels.map(item=>item.name.toLowerCase());
+      const matches=value=>labels.includes(value.toLowerCase());
+      const type=types.find(matches)||'Public request';
+      const stagesFound=stages.filter(matches);
+      const stage=stagesFound.length===1 ? stagesFound[0] : 'See reviewer comments';
+      const date=new Date(issue.updated_at).toLocaleDateString('en-GB',{timeZone:'UTC',dateStyle:'long'});
+      summary.textContent=[type+' #'+id,issue.state==='closed'?'Closed':'Open',stage,'Updated '+date].join(' · ');
+    } catch {
+      if (current===call) summary.textContent='Status unavailable here. Open request #'+id+' on GitHub for the latest update.';
+    } finally {clearTimeout(timeout);}
+  }
+  lookup.hidden=false;
+  lookup.addEventListener('submit',e => {
+    e.preventDefault();
+    const id=ticket.value.replace(/^#/,'');
+    if (/^[1-9][0-9]{0,9}$/.test(id)) checkStatus(id);
+  });
 }
