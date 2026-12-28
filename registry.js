@@ -54,7 +54,7 @@ if (form) {
     matches = ordered.filter(({el,id,words}) => {
       el.hidden = Boolean((type.value && el.dataset.kind !== type.value) ||
         (stage.value && el.dataset.stage !== stage.value) ||
-        (exact ? id !== raw : !terms.every(word => words.includes(word))));
+        (exact ? id.toLowerCase() !== raw.toLowerCase() : !terms.every(word => words.includes(word))));
       return !el.hidden;
     });
     if (ordered.some(({el},i) => el !== list.children[i])) list.replaceChildren(...ordered.map(row => row.el));
@@ -65,7 +65,10 @@ if (form) {
     one('kbd').hidden = Boolean(query.value);
     one('button[type=reset]').hidden = !query.value && !type.value && !stage.value && !sort.value;
   }
-  function restore() {
+  function restore(initial = false) {
+    // A reader may have started typing before this deferred script arrived.
+    const edited = initial === true ? Array.from(form.querySelectorAll('[data-edited]')) : [];
+    const edits = edited.map(input => [input, input.type === 'radio' ? input.checked : input.value]);
     const params = new URLSearchParams(location.search);
     query.value = (params.get('q') || '').slice(0,240);
     const selected = [...type].find(radio => radio.value === params.get('type'));
@@ -74,18 +77,30 @@ if (form) {
       input.value = params.get(input.name) || '';
       if (input.selectedIndex < 0) input.value = '';
     }
-    close();
-    show();
+    if (edits.length) {
+      for (const [input, value] of edits) {
+        if (input.type === 'radio') input.checked = value;
+        else input.value = value;
+        delete input.dataset.edited;
+      }
+      change();
+    } else {
+      close();
+      show();
+    }
   }
   function change() {
-    const params = new URLSearchParams();
+    const params = new URLSearchParams(location.search);
+    for (const key of ['q','stage','sort','type']) params.delete(key);
     for (const input of [query, stage, sort]) if (input.value) params.set(input.name,input.value);
     if (type.value) params.set('type',type.value);
-    history.replaceState(null, '', location.pathname + (params.size ? '?' + params.toString() : ''));
+    history.replaceState(history.state, '', location.pathname + (params.toString() ? '?' + params.toString() : '') + location.hash);
     close();
     show();
   }
-  restore();
+  restore(true);
+  delete form.dataset.pending;
+  form.dataset.ready = '';
   window.addEventListener('popstate', restore);
   query.addEventListener('input', () => { change();suggest(); });
   query.addEventListener('focus',suggest);
@@ -114,7 +129,7 @@ if (form) {
   });
   form.addEventListener('change',e => { if (e.target !== query) change(); });
   form.addEventListener('submit',e => {
-    e.preventDefault();change();query.blur();
+    e.preventDefault();change();one('#count').focus({preventScroll:true});
     one('#records').scrollIntoView({block:'start'});
   });
   function clear(e) {
@@ -131,6 +146,8 @@ if (form) {
     box.hidden = !box.hidden;
     button.setAttribute('aria-expanded', String(!box.hidden));
     button.title = box.hidden ? 'Preview record' : 'Close preview';
+    const title = button.closest('.result').querySelector('h3').textContent;
+    button.setAttribute('aria-label', (box.hidden ? 'Preview ' : 'Close preview of ') + title);
   }));
 }
 const back = one('[data-back]');
