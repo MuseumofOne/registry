@@ -1,0 +1,51 @@
+name: Museum of One public catalogue snapshots
+on:
+  schedule:
+    - cron: '23 5 1,3 * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/public-snapshots.yml
+      - .github/scripts/public_snapshot.py
+permissions:
+  contents: write
+concurrency:
+  group: museum-public-catalogue-snapshot
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && github.repository == 'MuseumofOne/registry'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check this month's tag without modifying earlier releases
+        id: month
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          month=$(date -u +%Y-%m)
+          echo "value=$month" >> "$GITHUB_OUTPUT"
+          if gh release view "services-$month" --json tagName; then
+            echo 'exists=yes' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Verify public exports and assemble the edition
+        if: steps.month.outputs.exists != 'yes'
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/public_snapshot.py snapshot "${{ steps.month.outputs.value }}"
+          (cd snapshot && sha256sum --check SHA256SUMS)
+      - name: Publish a new dated capture
+        if: steps.month.outputs.exists != 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MONTH: ${{ steps.month.outputs.value }}
+        run: |
+          set -euo pipefail
+          gh release create "services-$MONTH" snapshot/* --target "$GITHUB_SHA" --latest=false \
+            --title "Museum of One · Public research catalogues · $MONTH" \
+            --notes "Public metadata from the Global Art Criticism Index, Museum Narratives Index and Post-Interpretive Research Registry. Use the manifest for source URLs, coverage and capture times. The ZIP contains the data files and citation guidance. Earlier editions and their DOIs remain separate."
